@@ -1,0 +1,73 @@
+site_name: pine-ict-suite
+site_description: Modular 5-indicator ICT/SMC Pine Script v6 suite for TradingView with non-repainting state machines and full Wiki
+site_url: https://liyuk.github.io/pine-ict-suite/
+repo_url: https://github.com/Liyuk/pine-ict-suite
+repo_name: Liyuk/pine-ict-suite
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+  - callouts
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - 首页: index.md
+  - 理论与改造:
+      - 原书理论蒸馏与个人调整: theory/source-book-and-adaptations.md
+  - 架构设计:
+      - 整体架构与防重绘设计: architecture/overview.md
+      - 原始技术设计方案: architecture/technical-design.md
+  - 五大指标手册:
+      - "01 · Structure, OB, RTO & OTE": indicators/01-structure-ob-ote.md
+      - "02 · Liquidity, Key Levels & Stop Hunt": indicators/02-liquidity-sh.md
+      - "03 · AMD (全周期独立)": indicators/03-amd.md
+      - "04 · SMT Divergence": indicators/04-smt-divergence.md
+      - "05 · Sessions & Killzones (≤1H)": indicators/05-sessions.md
+  - 使用与运维:
+      - 快速上手指南: guides/quick-start.md
+      - 实盘验收与排错清单: guides/verification-checklist.md
+      - Git 与 TradingView 版本同步: guides/workflow-and-release.md
